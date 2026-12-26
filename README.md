@@ -12,7 +12,15 @@ npm run dev
 
 ## Publish to GitHub Pages
 
-`npm run build` builds the Vite app, then copies the compiled site into the repository root. Commit the source and generated root `index.html`, `assets/`, `favicon.svg`, and `.nojekyll`. Pages can continue using its existing branch-based publishing source (master / root); no separate workflow is needed. The site uses hash-based routes so direct/reloaded links remain valid on static hosting.
+`npm run build` builds the Vite app, then pre-renders six English/Croatian HTML pages and copies the compiled site into the repository root. Commit the source and generated root `index.html`, `about/`, `contact/`, `hr/`, `assets/`, `sitemap.xml`, `robots.txt`, `favicon.svg`, and `.nojekyll`. Pages can continue using its existing branch-based publishing source (master / root); no separate workflow is needed. Keep the existing `CNAME` file. All pages work at direct URLs; the existing hash links redirect to their equivalent pages.
+
+## Search visibility (SEO)
+
+- English pages: `/`, `/about/`, `/contact/`. Croatian pages: `/hr/`, `/hr/o-autoru/`, `/hr/kontakt/`.
+- Each route has a static React-rendered HTML document, a self-referencing canonical URL, reciprocal hreflang, distinct title and description, social sharing metadata, and appropriate Schema.org JSON-LD.
+- The language selector uses real links instead of cookies or redirects. Search engines can crawl both languages regardless of browser settings.
+- Verify `filipbabicauthor.com` as a domain property in [Google Search Console](https://search.google.com/search-console), submit `https://filipbabicauthor.com/sitemap.xml`, use URL Inspection to request indexing of the English and Croatian home/about pages, and monitor Page indexing and Performance. Search indexing and ranking are not instantaneous.
+- Update SEO copy in `web/src/seo.js`, profile links in `web/src/config.js`, and page content in `web/src/translations.js`. Rebuild after changes.
 
 ## Public profile and contact form
 
