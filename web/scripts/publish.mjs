@@ -4,7 +4,7 @@ import { cp, mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const root = new URL('../../', import.meta.url);
 const dist = new URL('../dist/', import.meta.url);
-for (const name of ['assets/', 'licenses/', 'about/', 'contact/', 'hr/', 'index.html', 'favicon.svg', 'sitemap.xml', 'robots.txt']) {
+for (const name of ['assets/', 'licenses/', 'about/', 'contact/', 'hr/', 'index.html', 'favicon.svg', 'favicon.png', 'favicon.ico', 'sitemap.xml', 'robots.txt']) {
   await cp(new URL(name, dist), new URL(name, root), {recursive:name.endsWith('/')});
 }
 await writeFile(new URL('.nojekyll', root), '');
